@@ -1,0 +1,65 @@
+<div class="row mx-3">
+  <h2>Inventory Page</h2>
+  <hr />
+</div>
+
+<form #inventoryData="ngForm" class="mt-4">
+  <div class="row mx-5">
+
+    <div class="col">
+      <label for="productId" class="form-label">Product ID</label>
+      <input type="text" class="form-control" placeholder="Product ID" name="productId" [(ngModel)]= "inventoryModel.productId" required />
+    </div>
+
+    <div class="col">
+      <label for="productName" class="form-label">Product Name</label>
+      <input type="text" class="form-control" placeholder="Product Name" name="productName" [(ngModel)]= "inventoryModel.productName" required />
+    </div>
+
+    <div class="col">
+      <label for="stockQuantity" class="form-label">Stock Quantity</label>
+      <input type="number" class="form-control" placeholder="Stock Quantity" name="stockQuantity" [(ngModel)]= "inventoryModel.stockQuantity" required />
+    </div>
+
+    <div class="col">
+      <label for="reorderStock" class="form-label">Reorder Stock</label>
+      <input type="number" class="form-control" placeholder="Reorder Stock" name="reorderStock" [(ngModel)]= "inventoryModel.reorderStock" required />
+    </div>
+  </div>
+
+  <button (click)= "onSubmit(inventoryData.value)" type="submit" class="btn btn-primary mx-5 mt-3">Add Inventory</button>
+</form>
+
+<div class="mt-5 mx-5">
+    <h3>Inventory List</h3>
+    <table class="table table-hover">
+        <thead>
+        <tr>
+            <th scope="col">Product ID</th>
+            <th scope="col">Product Name</th>
+            <th scope="col">Stock Quantity</th>
+            <th scope="col">Reorder Stock</th>
+            <th scope="col">Action</th>
+        </tr>
+        </thead> 
+        <tbody>
+            @for (item of inventoryDTO; track item.productID) { 
+            <tr>
+              <td>{{ item.productID }}</td>
+              <td>{{ item.productName }}</td>
+              <td>{{ item.stockQuantity }}</td>
+              <td>{{ item.reorderStock }}</td>
+              <td>
+                  <button class="btn btn-sm btn-warning me-2">
+                      <i class="fas fa-edit"></i> Edit
+                  </button>
+                  <button (click)= "OnDelete(item.productID)" class="btn btn-sm btn-danger">
+                      <i class="fas fa-trash-alt"></i> Delete
+                  </button>
+              </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+

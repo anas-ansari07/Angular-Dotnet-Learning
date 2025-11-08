@@ -1,0 +1,6 @@
+@BackAPI_HostAddress = http://localhost:5168
+
+GET {{BackAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,30 @@
+<div class="container-fluid">
+    <div class="modal-header">
+        <h5 class="modal-title">Customer Details</h5>
+    </div>
+    <div class="modal-body">
+        <form #customerForm="ngForm">
+        <div class="mb-3">
+            <label for="customerName" class="form-label">Customer Name</label>
+            <input type="text" class="form-control" id="customerName" name="customerName" [(ngModel)]= "customerModel.customerName" placeholder="Enter customer name" />
+        </div>
+        <div class="mb-3">
+            <label for="customerEmail" class="form-label">Customer Email</label>
+            <input type="email" class="form-control" id="customerEmail" name="customerEmail" [(ngModel)]= "customerModel.customerEmail" placeholder="Enter customer email" />
+        </div>
+        <div class="mb-3">
+            <label for="customerPhone" class="form-label">Customer Phone</label>
+            <input type="text" class="form-control" id="customerPhone" name="customerPhone" [(ngModel)]= "customerModel.customerPhone" placeholder="Enter customer phone" />
+        </div>
+        <div class="mb-3">
+            <label for="registrationDate" class="form-label">Registration Date</label>
+            <input type="date" class="form-control" id="registrationDate" name="registrationDate" [(ngModel)]= "customerModel.registrationDate" placeholder="Enter Registration Date" />
+        </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button type="button" (click)= "closeModal()" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>     
+        <button *ngIf="isEdit" type="submit" (click)= "updateCustomer(customerForm.value)" class="btn btn-primary">Update Customer</button>  
+        <button *ngIf="!isEdit" type="submit" (click)= "saveCustomer(customerForm.value)" class="btn btn-primary">Save Customer</button>     
+    </div>
+</div>

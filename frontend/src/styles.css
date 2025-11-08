@@ -1,0 +1,31 @@
+/* You can add global styles to this file, and also import other style files */
+@import "@fortawesome/fontawesome-free/css/all.min.css";
+
+/* Custom Toastr Style */
+.my-toast {
+  background: #1d1f27 !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35) !important;
+  padding: 14px 18px !important;
+  font-family: 'Segoe UI', sans-serif !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Progress Bar Color */
+.toast-progress {
+  background: #00e676 !important;
+}
+
+/* Title (optional) */
+.toast-title {
+  font-weight: 600 !important;
+  font-size: 16px !important;
+}
+
+/* Message text */
+.toast-message {
+  font-size: 14px !important;
+  opacity: 0.9 !important;
+}
